@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Experience the warm, cozy, and fiery ambiance of Cafe Inferno by Rudra. Indulge in artisanal coffees, ceremonial matchas, wood-fired pizzas, and gourmet burgers. 'Thakar Kare E Thik'.">
+    <title>Cafe Inferno by Rudra | Cozy Artisanal Cafe</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Mukta+Vaani:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Custom Audio Player Controller (Procedural Sound Engine) -->
+    <div class="audio-control-panel">
+        <button id="soundscape-toggle" class="audio-btn" aria-label="Toggle Cozy Soundscape">
+            <i class="fa-solid fa-volume-xmark"></i>
+            <span>Cozy Ambient Soundscape</span>
+        </button>
+        <div class="soundscape-sliders">
+            <div class="slider-group">
+                <label for="rain-volume"><i class="fa-solid fa-cloud-showers-heavy"></i> Rain</label>
+                <input type="range" id="rain-volume" min="0" max="100" value="50">
+            </div>
+            <div class="slider-group">
+                <label for="fire-volume"><i class="fa-solid fa-fire-burner"></i> Hearth</label>
+                <input type="range" id="fire-volume" min="0" max="100" value="40">
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="logo">
+            <span class="brand-text">Cafe Inferno</span>
+            <span class="by-text">by Rudra</span>
+        </div>
+        <nav class="nav">
+            <a href="#hero" class="nav-link active">Home</a>
+            <a href="#spotlight" class="nav-link">Spotlight</a>
+            <a href="#menu" class="nav-link">Menu</a>
+            <a href="#booking" class="nav-link">Book Table</a>
+            <a href="#reviews" class="nav-link">Reviews</a>
+            <a href="#inquiry" class="nav-link">Connect</a>
+        </nav>
+        <div class="header-right">
+            <button id="cart-toggle-btn" class="cart-btn">
+                <i class="fa-solid fa-fire-flame-curved"></i>
+                <span class="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-bg-overlay"></div>
+            <canvas id="sparks-canvas"></canvas>
+            
+            <div class="hero-content">
+                <div class="logo-badge reveal">
+                    <i class="fa-solid fa-fire"></i> ESTD 2026
+                </div>
+                <h1 class="hero-title reveal">
+                    <span class="title-top">Welcome to</span>
+                    <span class="title-main">Cafe Inferno</span>
+                    <span class="title-bottom">by Rudra</span>
+                </h1>
+                
+                <!-- Quote block in Gujarati -->
+                <div class="quote-container reveal">
+                    <p class="gujarati-quote">"ઠાકર કરે એ ઠીક"</p>
+                    <p class="quote-translation">"Thakar Kare E Thik"</p>
+                    <span class="quote-subtext">— Trust the journey, embrace the warmth —</span>
+                </div>
+                
+                <div class="hero-actions reveal">
+                    <a href="#menu" class="btn btn-primary">Explore Menu</a>
+                    <a href="#booking" class="btn btn-secondary">Reserve Table</a>
+                </div>
+            </div>
+            
+            <div class="scroll-indicator">
+                <span class="mouse">
+                    <span class="wheel"></span>
+                </span>
+                <span class="arrow"></span>
+            </div>
+        </section>
+
+        <!-- Spotlight Section -->
+        <section id="spotlight" class="spotlight-section">
+            <div class="section-title-wrap">
+                <h2 class="section-title">The Flame Spotlights</h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">Our signature items handcrafted to ignite your culinary passion</p>
+            </div>
+            
+            <div id="spotlight-grid" class="menu-grid">
+                <!-- Dynamically populated spotlight items -->
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="menu-section">
+            <div class="section-title-wrap">
+                <h2 class="section-title">The Inferno Menu</h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">25 curated chef specialties from our fiery hearth (pricing 200 - 600+ INR)</p>
+            </div>
+
+            <!-- Menu Filter Categories -->
+            <div class="menu-filters">
+                <button class="filter-btn active" data-category="all">All Specialties</button>
+                <button class="filter-btn" data-category="coffee"><i class="fa-solid fa-coffee"></i> Coffees</button>
+                <button class="filter-btn" data-category="matcha"><i class="fa-solid fa-leaf"></i> Matchas</button>
+                <button class="filter-btn" data-category="pizza"><i class="fa-solid fa-pizza-slice"></i> Pizzas</button>
+                <button class="filter-btn" data-category="burger"><i class="fa-solid fa-burger"></i> Burgers</button>
+                <button class="filter-btn" data-category="sides"><i class="fa-solid fa-ice-cream"></i> Desserts & Sides</button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menu-grid" class="menu-grid">
+                <!-- Dynamically populated via JS for clean and flexible structure, listing 25 items -->
+            </div>
+        </section>
+
+        <!-- Order Sidebar Drawer (Cart Simulator) -->
+        <aside id="order-drawer" class="order-drawer">
+            <div class="drawer-header">
+                <h3><i class="fa-solid fa-fire-flame-simple"></i> Your Hearth Order</h3>
+                <button id="close-drawer-btn" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="drawer-content">
+                <div id="cart-items" class="cart-items-container">
+                    <p class="empty-cart-message">Your order stack is empty. Add items from the menu to ignite the fire!</p>
+                </div>
+            </div>
+
+            <div class="drawer-footer">
+                <!-- Suggestions segment -->
+                <div id="cart-suggestions" class="cart-suggestions-box"></div>
+                
+                <div class="cart-totals">
+                    <div class="total-row">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">₹0.00</span>
+                    </div>
+                    
+                    <!-- Checkout details fields -->
+                    <div class="checkout-delivery-section">
+                        <label for="delivery-mode">Delivery Mode</label>
+                        <select id="delivery-mode" class="checkout-select">
+                            <option value="dine-in">Dine-in (Table Service)</option>
+                            <option value="takeaway">Takeaway (Self Pickup)</option>
+                            <option value="delivery">Home Delivery</option>
+                        </select>
+                    </div>
+
+                    <div id="dine-in-details" class="checkout-extra-fields">
+                        <input type="text" id="checkout-table-num" class="checkout-input" placeholder="Table Number (e.g. Table 3)">
+                    </div>
+                    
+                    <div id="delivery-details" class="checkout-extra-fields" style="display:none;">
+                        <textarea id="checkout-address" class="checkout-input" rows="2" placeholder="Enter Delivery Address in Ahmedabad Vandematram..."></textarea>
+                    </div>
+
+                    <div class="checkout-payment-section">
+                        <label for="payment-mode">Payment Option</label>
+                        <select id="payment-mode" class="checkout-select">
+                            <option value="upi">UPI (GPay / PhonePe / Paytm)</option>
+                            <option value="card">Credit / Debit Card</option>
+                            <option value="netbanking">Net Banking</option>
+                            <option value="cod">Cash on Delivery / Pay at Counter</option>
+                        </select>
+                    </div>
+
+                    <div class="total-row">
+                        <span>GST (18%)</span>
+                        <span id="cart-tax">₹0.00</span>
+                    </div>
+                    <div class="total-row grand-total">
+                        <span>Grand Total</span>
+                        <span id="cart-total">₹0.00</span>
+                    </div>
+                </div>
+                <button id="checkout-btn" class="btn btn-primary btn-block">Ignite Order & Pay</button>
+            </div>
+        </aside>
+
+        <!-- Table Booking Section -->
+        <section id="booking" class="booking-section">
+            <div class="section-title-wrap">
+                <h2 class="section-title">Hearth Table Reservation</h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">Secure your cozy corner next to our stone ovens</p>
+            </div>
+
+            <div class="booking-container reveal">
+                <form id="table-booking-form" class="booking-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="book-name">Name</label>
+                            <input type="text" id="book-name" required placeholder="Your Full Name">
+                        </div>
+                        <div class="form-group">
+                            <label for="book-email">Email Address</label>
+                            <input type="email" id="book-email" required placeholder="name@domain.com">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="book-phone">Phone Number</label>
+                            <input type="tel" id="book-phone" required placeholder="10-digit Phone Number">
+                        </div>
+                        <div class="form-group">
+                            <label for="book-guests">Number of Guests</label>
+                            <input type="number" id="book-guests" min="1" max="20" value="2" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="book-date">Select Date</label>
+                            <input type="date" id="book-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-time">Select Time</label>
+                            <input type="time" id="book-time" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-area">Seating Zone Preference</label>
+                        <select id="book-area" required>
+                            <option value="indoor">Indoor Cozy Fireside Lounge</option>
+                            <option value="hearthside">Right Next to the Stone Hearth</option>
+                            <option value="rooftop">Rooftop Sky Lounge (Starry views)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-notes">Specific Customization / Dietary Requirements</label>
+                        <textarea id="book-notes" rows="4" placeholder="E.g., birthday setup requests, high chair for kids, wheelchair access, specific spice constraints, etc."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Confirm Table Reservation</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section id="reviews" class="reviews-section">
+            <div class="section-title-wrap">
+                <h2 class="section-title">Inferno Guestbook</h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">What our patrons say about their cozy experience</p>
+            </div>
+
+            <div class="reviews-container">
+                <!-- Write a Review Form -->
+                <div class="review-form-wrap reveal">
+                    <h3>Leave Your Spark</h3>
+                    <form id="add-review-form">
+                        <div class="form-group">
+                            <label for="review-name">Name</label>
+                            <input type="text" id="review-name" required placeholder="E.g., Rudra Patel">
+                        </div>
+                        <div class="form-group">
+                            <label>Rating</label>
+                            <div class="star-rating-input">
+                                <input type="radio" name="rating" id="star-5" value="5" required><label for="star-5"><i class="fa-solid fa-star"></i></label>
+                                <input type="radio" name="rating" id="star-4" value="4"><label for="star-4"><i class="fa-solid fa-star"></i></label>
+                                <input type="radio" name="rating" id="star-3" value="3"><label for="star-3"><i class="fa-solid fa-star"></i></label>
+                                <input type="radio" name="rating" id="star-2" value="2"><label for="star-2"><i class="fa-solid fa-star"></i></label>
+                                <input type="radio" name="rating" id="star-1" value="1"><label for="star-1"><i class="fa-solid fa-star"></i></label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="review-text">Your Experience</label>
+                            <textarea id="review-text" rows="4" required placeholder="Tell us about the coffee, matchas, pizzas, the vibes..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Publish Review</button>
+                    </form>
+                </div>
+
+                <!-- Live Feed of Reviews -->
+                <div class="reviews-feed-wrap reveal">
+                    <h3>Recent Reviews</h3>
+                    <div id="reviews-feed" class="reviews-feed">
+                        <!-- Populated by JavaScript, reads from local storage -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inquiry & Connection Section -->
+        <section id="inquiry" class="inquiry-section">
+            <div class="section-title-wrap">
+                <h2 class="section-title">Ignite a Connection</h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">For customized catering, private parties, or direct queries, drop us a spark</p>
+            </div>
+
+            <div class="inquiry-container reveal">
+                <!-- Info cards left, form right -->
+                <div class="inquiry-info">
+                    <div class="info-card">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Vandematram Road, Gota, Ahmedabad, Gujarat (Near Vandematram Railway Crossing)</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <h4>Hours</h4>
+                            <p>Mon - Sun: 11:00 AM - 11:30 PM</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                        <div>
+                            <h4>Contact Cafe Owner</h4>
+                            <p>Rudra Mistry | rudramistry@cafeinferno.com | +91 98765 43210</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="inquiry-form-wrap">
+                    <form id="cafe-inquiry-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="inq-name">Your Name</label>
+                                <input type="text" id="inq-name" required placeholder="Full Name">
+                            </div>
+                            <div class="form-group">
+                                <label for="inq-email">Email Address</label>
+                                <input type="email" id="inq-email" required placeholder="name@example.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="inq-subject">Purpose</label>
+                            <select id="inq-subject" required>
+                                <option value="" disabled selected>Select an option</option>
+                                <option value="catering">Private Event & Catering</option>
+                                <option value="feedback">Feedback & Suggestions</option>
+                                <option value="coffeeroast">Custom Bean / Matcha orders</option>
+                                <option value="other">Other Inquiry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="inq-message">Message</label>
+                            <textarea id="inq-message" rows="5" required placeholder="Tell us how we can serve you..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Send Spark Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Item Customization Modal -->
+    <div id="customization-modal" class="modal">
+        <div class="modal-content">
+            <span id="close-modal-btn" class="close-modal">&times;</span>
+            <h3 id="modal-item-title">Customize Item</h3>
+            <p id="modal-item-desc" style="color: #7f8c8d; font-size:14px; margin-bottom: 20px;"></p>
+            <form id="customization-form">
+                <input type="hidden" id="modal-item-id">
+                
+                <div id="size-options-group" class="option-group">
+                    <label class="group-label">Select Size</label>
+                    <div class="radio-options">
+                        <input type="radio" name="item-size" id="size-regular" value="Regular" checked>
+                        <label for="size-regular" class="radio-label">Regular</label>
+                        <input type="radio" name="item-size" id="size-large" value="Large">
+                        <label for="size-large" class="radio-label">Large (+₹50)</label>
+                    </div>
+                </div>
+
+                <div id="milk-options-group" class="option-group" style="display:none;">
+                    <label class="group-label">Milk Selection</label>
+                    <div class="radio-options">
+                        <input type="radio" name="item-milk" id="milk-whole" value="Whole Milk" checked>
+                        <label for="milk-whole" class="radio-label">Whole Milk</label>
+                        <input type="radio" name="item-milk" id="milk-almond" value="Almond Milk">
+                        <label for="milk-almond" class="radio-label">Almond Milk (+₹40)</label>
+                        <input type="radio" name="item-milk" id="milk-oat" value="Oat Milk">
+                        <label for="milk-oat" class="radio-label">Oat Milk (+₹50)</label>
+                    </div>
+                </div>
+
+                <div id="pizza-options-group" class="option-group" style="display:none;">
+                    <label class="group-label">Extra Pizza Toppings</label>
+                    <div class="checkbox-options">
+                        <div class="check-item">
+                            <input type="checkbox" id="top-cheese" value="Extra Cheese">
+                            <label for="top-cheese">Extra Cheese (+₹60)</label>
+                        </div>
+                        <div class="check-item">
+                            <input type="checkbox" id="top-jalapenos" value="Jalapenos">
+                            <label for="top-jalapenos">Spicy Jalapenos (+₹30)</label>
+                        </div>
+                        <div class="check-item">
+                            <input type="checkbox" id="top-olives" value="Olives">
+                            <label for="top-olives">Smoked Olives (+₹30)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <label for="item-custom-notes" class="group-label">Descriptive Customization Requirements</label>
+                    <textarea id="item-custom-notes" class="modal-textarea" rows="3" placeholder="Tell owner Rudra about specific requirements (e.g. less sugar, extra hot, make it extra spicy, gluten free crust)..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Add to Order Stack</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="brand-text">Cafe Inferno</span>
+                <span class="by-text">by Rudra</span>
+                <p class="footer-quote">"ઠાકર કરે એ ઠીક" — Serving warmth, coffee, and comfort.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#spotlight">Spotlights</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#booking">Book Table</a></li>
+                    <li><a href="#reviews">Guestbook</a></li>
+                    <li><a href="#inquiry">Connect</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Follow the Spark</h4>
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Cafe Inferno by Rudra. Handcrafted with cozy fire & rain. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>

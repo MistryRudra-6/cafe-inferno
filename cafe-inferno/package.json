@@ -1,0 +1,14 @@
+{
+  "name": "cafe-inferno",
+  "version": "1.0.0",
+  "description": "Interactive and cozy website for Cafe Inferno by Rudra",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite --port 3000 --open",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
